@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clientes | Estúdio de Tatuagem</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main>
+    <h1>Clientes</h1>
+    <p><a href="/principal">Voltar ao painel</a></p>
+    <form method="get" action="/clientes" class="campos">
+        <label>Buscar por nome <input type="search" name="busca" value="{{busca}}" maxlength="120"></label>
+        <button>Buscar</button>
+        {{#busca}}<a href="/clientes">Limpar busca</a>{{/busca}}
+    </form>
+
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr><th>Nome</th><th>CPF</th><th>Telefone</th><th>E-mail</th><th>Ação</th></tr>
+            </thead>
+            <tbody>
+                {{#clientes}}
+                <tr>
+                    <td>{{nome}}</td>
+                    <td>{{cpf}}</td>
+                    <td>{{telefone}}</td>
+                    <td>{{email}}</td>
+                    <td><a href="/clientes?editar={{id_cliente}}&amp;busca={{busca_url}}#form-cliente">Editar</a></td>
+                </tr>
+                {{/clientes}}
+                {{^clientes}}
+                <tr><td colspan="5">Nenhum cliente encontrado.</td></tr>
+                {{/clientes}}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="form-cliente">{{#editando}}Editar{{/editando}}{{^editando}}Cadastrar{{/editando}} cliente</h2>
+    {{#erro}}<p class="erro" role="alert">{{erro}}</p>{{/erro}}
+    <form method="post" action="{{acao}}#form-cliente" class="campos">
+        {{#editando}}<input type="hidden" name="_method" value="PUT">{{/editando}}
+        <label>Nome <input name="nome" value="{{form.nome}}" maxlength="120" required></label>
+        <label>CPF <input name="cpf" value="{{form.cpf}}" inputmode="numeric" maxlength="14" required></label>
+        <label>Telefone <input type="tel" name="telefone" value="{{form.telefone}}" maxlength="20" required></label>
+        <label>E-mail <input type="email" name="email" value="{{form.email}}" maxlength="120"></label>
+        <button>{{#editando}}Salvar{{/editando}}{{^editando}}Cadastrar{{/editando}}</button>
+        {{#editando}}<a href="/clientes">Cancelar</a>{{/editando}}
+    </form>
+</main>
+</body>
+</html>

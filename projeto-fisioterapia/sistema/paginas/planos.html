@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Planos | Clínica de Fisioterapia</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main>
+    <h1>Planos de tratamento</h1>
+    <p><a href="/principal">Voltar ao painel</a></p>
+
+    <div class="tabela">
+        <table>
+            <thead><tr><th>Título</th><th>Paciente</th><th>Descrição</th></tr></thead>
+            <tbody>
+                {{#planos}}
+                <tr><td>{{titulo}}</td><td>{{paciente}}</td><td>{{descricao}}</td></tr>
+                {{/planos}}
+                {{^planos}}
+                <tr><td colspan="3">Nenhum plano cadastrado.</td></tr>
+                {{/planos}}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="form-plano">Cadastrar plano</h2>
+    {{#erro}}<p class="erro" role="alert">{{erro}}</p>{{/erro}}
+    <form method="post" action="/planos#form-plano" class="campos">
+        <label>Paciente
+            <select name="id_paciente" required>
+                <option value="">Selecione um paciente</option>
+                {{#pacientes}}
+                <option value="{{id_paciente}}"{{#selecionado}} selected{{/selecionado}}>{{nome}} ({{id_paciente}})</option>
+                {{/pacientes}}
+            </select>
+        </label>
+        <label>Título <input name="titulo" value="{{form.titulo}}" maxlength="120" required></label>
+        <label>Descrição <textarea name="descricao" maxlength="2000" rows="2">{{form.descricao}}</textarea></label>
+        <button>Cadastrar</button>
+    </form>
+</main>
+</body>
+</html>

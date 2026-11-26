@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sessões | Estúdio de Tatuagem</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main>
+    <h1>Sessões</h1>
+    <p><a href="/principal">Voltar ao painel</a></p>
+    {{#erro}}<p class="erro" role="alert">{{erro}}</p>{{/erro}}
+
+    <div class="tabela">
+        <table>
+            <thead><tr><th>Data da sessão</th><th>Cliente</th><th>Projeto</th><th>Alterar data</th></tr></thead>
+            <tbody>
+                {{#sessoes}}
+                <tr>
+                    <td><time datetime="{{data_input}}">{{data_br}}</time></td>
+                    <td>
+                        <details>
+                            <summary>{{nome}}</summary>
+                            <div>Código do cliente {{id_cliente}}</div>
+                            <div>CPF {{cpf}}</div>
+                            <div>Telefone {{telefone}}</div>
+                            {{#email}}<div>E-mail {{email}}</div>{{/email}}
+                        </details>
+                    </td>
+                    <td>
+                        <details>
+                            <summary>{{titulo}}</summary>
+                            <div>Código do projeto {{id_projeto}}</div>
+                            {{#descricao}}<div>{{descricao}}</div>{{/descricao}}
+                        </details>
+                    </td>
+                    <td>
+                        <form method="post" action="/sessoes/{{id_sessao}}" class="campos">
+                            <input type="hidden" name="_method" value="PUT">
+                            <input type="datetime-local" aria-label="Nova data e horário da sessão {{id_sessao}}" name="data_sessao" value="{{data_input}}" required>
+                            <button>Salvar</button>
+                        </form>
+                    </td>
+                </tr>
+                {{/sessoes}}
+                {{^sessoes}}
+                <tr><td colspan="4">Nenhuma sessão agendada.</td></tr>
+                {{/sessoes}}
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Agendar sessão</h2>
+    <form method="post" action="/sessoes" class="campos">
+        <label>Projeto
+            <select name="id_projeto" required>
+                <option value="">Selecione um projeto</option>
+                {{#projetos}}
+                <option value="{{id_projeto}}"{{#selecionado}} selected{{/selecionado}}>{{titulo}} — {{nome}}</option>
+                {{/projetos}}
+            </select>
+        </label>
+        <label>Data e horário <input type="datetime-local" name="data_sessao" value="{{form.data_sessao}}" required></label>
+        <button>Agendar</button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Projetos | Estúdio de Tatuagem</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main>
+    <h1>Projetos de tatuagem</h1>
+    <p><a href="/principal">Voltar ao painel</a></p>
+
+    <div class="tabela">
+        <table>
+            <thead><tr><th>Título</th><th>Cliente</th><th>Descrição</th></tr></thead>
+            <tbody>
+                {{#projetos}}
+                <tr><td>{{titulo}}</td><td>{{cliente}}</td><td>{{descricao}}</td></tr>
+                {{/projetos}}
+                {{^projetos}}
+                <tr><td colspan="3">Nenhum projeto cadastrado.</td></tr>
+                {{/projetos}}
+            </tbody>
+        </table>
+    </div>
+
+    <h2 id="form-projeto">Cadastrar projeto</h2>
+    {{#erro}}<p class="erro" role="alert">{{erro}}</p>{{/erro}}
+    <form method="post" action="/projetos#form-projeto" class="campos">
+        <label>Cliente
+            <select name="id_cliente" required>
+                <option value="">Selecione um cliente</option>
+                {{#clientes}}
+                <option value="{{id_cliente}}"{{#selecionado}} selected{{/selecionado}}>{{nome}} ({{id_cliente}})</option>
+                {{/clientes}}
+            </select>
+        </label>
+        <label>Título <input name="titulo" value="{{form.titulo}}" maxlength="120" required></label>
+        <label>Descrição <textarea name="descricao" maxlength="2000" rows="2">{{form.descricao}}</textarea></label>
+        <button>Cadastrar</button>
+    </form>
+</main>
+</body>
+</html>

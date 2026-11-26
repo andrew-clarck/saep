@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | Clínica de Fisioterapia</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main>
+    <h1>Clínica de Fisioterapia</h1>
+    {{#erro}}<p class="erro" role="alert">{{erro}}</p>{{/erro}}
+    <form method="post" action="/login" class="campos">
+        <label>E-mail <input type="email" name="email" value="{{email}}" maxlength="120" autocomplete="username" required></label>
+        <label>Senha <input type="password" name="senha" maxlength="255" autocomplete="current-password" required></label>
+        <button>Entrar</button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel | Clínica de Fisioterapia</title>
+    <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main>
+    <h1>Olá, {{nome}}</h1>
+    <nav aria-label="Recursos da clínica">
+        <ul>
+            <li><a href="/pacientes">Pacientes</a></li>
+            <li><a href="/planos">Planos de tratamento</a></li>
+            <li><a href="/sessoes">Sessões</a></li>
+        </ul>
+    </nav>
+    <form method="post" action="/sair">
+        <button>Sair</button>
+    </form>
+</main>
+</body>
+</html>
